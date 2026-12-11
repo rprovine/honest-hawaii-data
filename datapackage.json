@@ -1,0 +1,760 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "honest-hawaii-open-data",
+  "title": "Honest Hawaiʻi open data",
+  "description": "Datasets behind honesthawaii.com: places, hotel resort and parking fees, and Hawaiʻi travel costs. Licenses differ by file: see each resource and README.md.",
+  "homepage": "https://honesthawaii.com/data",
+  "created": "2026-12-11T23:28:24.869Z",
+  "contributors": [
+    {
+      "title": "Honest Hawaiʻi",
+      "path": "https://honesthawaii.com",
+      "roles": [
+        "publisher"
+      ]
+    }
+  ],
+  "keywords": [
+    "Hawaii",
+    "travel",
+    "resort fees",
+    "visitor statistics",
+    "places"
+  ],
+  "resources": [
+    {
+      "name": "places",
+      "title": "Honest Hawaiʻi places dataset",
+      "description": "Places to visit across the six main Hawaiian islands: names, island and region, approximate coordinates, category, reservation notes and official booking links, approximate visitor fees, closures, and for some entries the date a person checked them against official sources.",
+      "path": "places.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "dialect": {
+        "delimiter": ",",
+        "lineTerminator": "\r\n",
+        "quoteChar": "\"",
+        "doubleQuote": true,
+        "header": true
+      },
+      "homepage": "https://honesthawaii.com/data",
+      "sources": [
+        {
+          "title": "Official pages read for each checked entry (the `sources` column, label and URL)"
+        },
+        {
+          "title": "Pukui, Elbert & Mookini, Place Names of Hawaiʻi (University of Hawaiʻi Press, 1974), via Wehewehe Wikiwiki (University of Hawaiʻi at Hilo): linked per row in hawaiian_source",
+          "path": "https://wehe.hilo.hawaii.edu/"
+        }
+      ],
+      "licenses": [
+        {
+          "name": "CC-BY-4.0",
+          "title": "Creative Commons Attribution 4.0 International",
+          "path": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      ],
+      "checked": "2026-12-09",
+      "rows": 200,
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "description": "Stable id, also the page address: /places/{id}."
+          },
+          {
+            "name": "name",
+            "type": "string",
+            "description": "Name as the site spells it, with ʻokina and kahakō."
+          },
+          {
+            "name": "island",
+            "type": "string",
+            "description": "Island id (oahu, maui, big-island, kauai, molokai, lanai). big-island is Hawaiʻi Island; its pages live under /islands/hawaii-island."
+          },
+          {
+            "name": "island_name",
+            "type": "string",
+            "description": "Island name."
+          },
+          {
+            "name": "region",
+            "type": "string",
+            "description": "Region id within the island (its page is /islands/{island}/{region}, with hawaii-island for big-island)."
+          },
+          {
+            "name": "lat",
+            "type": "number",
+            "description": "Approximate coordinates of the stop or its parking, WGS84."
+          },
+          {
+            "name": "lng",
+            "type": "number",
+            "description": "Approximate coordinates of the stop or its parking, WGS84."
+          },
+          {
+            "name": "category",
+            "type": "string",
+            "description": "Main type: beach, snorkel, hike, waterfall, lookout, garden, history, culture, town, wildlife, surf, food, market, stargazing."
+          },
+          {
+            "name": "also",
+            "type": "string",
+            "description": "Other types it fits (semicolon-separated in CSV)."
+          },
+          {
+            "name": "access",
+            "type": "string",
+            "description": "easy, moderate or strenuous. Our judgment, not an official rating."
+          },
+          {
+            "name": "reservation_note",
+            "type": "string",
+            "description": "Whether a reservation is needed, and the official booking page."
+          },
+          {
+            "name": "reservation_url",
+            "type": "string",
+            "description": "Whether a reservation is needed, and the official booking page."
+          },
+          {
+            "name": "fee_per_person_usd",
+            "type": "number",
+            "description": "Approximate visitor fees used by our budget tool. Not a price list: check the official page."
+          },
+          {
+            "name": "fee_per_vehicle_usd",
+            "type": "number",
+            "description": "Approximate visitor fees used by our budget tool. Not a price list: check the official page."
+          },
+          {
+            "name": "closed",
+            "type": "string",
+            "description": "Closure or restriction note, where there is one."
+          },
+          {
+            "name": "closed_days",
+            "type": "string",
+            "description": "Weekdays it's closed, 0 = Sunday."
+          },
+          {
+            "name": "about",
+            "type": "string",
+            "description": "Short description, written by us."
+          },
+          {
+            "name": "checked",
+            "type": "date",
+            "description": "Date (YYYY-MM-DD, Hawaiʻi time) a person checked the reservation, fee, hours and closure facts against the sources. Blank means not yet checked that way."
+          },
+          {
+            "name": "sources",
+            "type": "string",
+            "description": "The official pages read on that date (label and URL)."
+          },
+          {
+            "name": "hawaiian_pronounce",
+            "type": "string",
+            "description": "Syllable guide (ours) and a link to the place's entry in Place Names of Hawaiʻi (Pukui, Elbert & Mookini, 1974), where available. The book's meanings are not included: they are its authors' text, not ours to license."
+          },
+          {
+            "name": "hawaiian_source",
+            "type": "string",
+            "description": "Syllable guide (ours) and a link to the place's entry in Place Names of Hawaiʻi (Pukui, Elbert & Mookini, 1974), where available. The book's meanings are not included: they are its authors' text, not ours to license."
+          },
+          {
+            "name": "url",
+            "type": "string",
+            "description": "The place's page on this site."
+          }
+        ],
+        "missingValues": [
+          ""
+        ]
+      }
+    },
+    {
+      "name": "hawaii-resort-fees",
+      "title": "Hawaiʻi Resort Fee Index: resort, self-parking and valet fees by hotel",
+      "description": "One row per hotel (101 hotels): the resort fee, self-parking and valet charge as each hotel's own website states it, with the page it was read on and the date, plus any change the hotel has announced.",
+      "path": "hawaii-resort-fees.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "dialect": {
+        "delimiter": ",",
+        "lineTerminator": "\r\n",
+        "quoteChar": "\"",
+        "doubleQuote": true,
+        "header": true
+      },
+      "homepage": "https://honesthawaii.com/where-to-stay/resort-fee-index",
+      "sources": [
+        {
+          "title": "Each hotel's own website: the page for each fee is in the *_source columns"
+        }
+      ],
+      "licenses": [
+        {
+          "name": "CC-BY-4.0",
+          "title": "Creative Commons Attribution 4.0 International",
+          "path": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      ],
+      "checked": "2026-12-10",
+      "rows": 101,
+      "schema": {
+        "fields": [
+          {
+            "name": "hotel_id",
+            "type": "string",
+            "description": "Stable id; the hotel's page on the site is /where-to-stay/hotels/{hotel_id}."
+          },
+          {
+            "name": "hotel",
+            "type": "string",
+            "description": "Hotel name."
+          },
+          {
+            "name": "island",
+            "type": "string",
+            "description": "Island."
+          },
+          {
+            "name": "area",
+            "type": "string",
+            "description": "Area within the island."
+          },
+          {
+            "name": "hotel_url",
+            "type": "string",
+            "description": "The hotel's own website."
+          },
+          {
+            "name": "resort_fee_status",
+            "type": "string",
+            "description": "Whether the hotel's own site states a resort fee charge: published, none (states there is none), not_offered, not_stated, or could_not_load (we couldn't load the page, so nothing is claimed)."
+          },
+          {
+            "name": "resort_fee_usd",
+            "type": "number",
+            "description": "Nightly amount in US dollars before tax, when one figure applies. Blank when not stated or not a single figure."
+          },
+          {
+            "name": "resort_fee_as_printed",
+            "type": "string",
+            "description": "The charge in the hotel's own words, as read on the source page."
+          },
+          {
+            "name": "resort_fee_source",
+            "type": "string",
+            "description": "The hotel's page it was read on."
+          },
+          {
+            "name": "resort_fee_checked",
+            "type": "date",
+            "description": "Date (YYYY-MM-DD, Hawaiʻi time) a person read it on that page."
+          },
+          {
+            "name": "self_parking_status",
+            "type": "string",
+            "description": "Whether the hotel's own site states a self parking charge: published, none (states there is none), not_offered, not_stated, or could_not_load (we couldn't load the page, so nothing is claimed)."
+          },
+          {
+            "name": "self_parking_usd",
+            "type": "number",
+            "description": "Nightly amount in US dollars before tax, when one figure applies. Blank when not stated or not a single figure."
+          },
+          {
+            "name": "self_parking_as_printed",
+            "type": "string",
+            "description": "The charge in the hotel's own words, as read on the source page."
+          },
+          {
+            "name": "self_parking_source",
+            "type": "string",
+            "description": "The hotel's page it was read on."
+          },
+          {
+            "name": "self_parking_checked",
+            "type": "date",
+            "description": "Date (YYYY-MM-DD, Hawaiʻi time) a person read it on that page."
+          },
+          {
+            "name": "valet_status",
+            "type": "string",
+            "description": "Whether the hotel's own site states a valet charge: published, none (states there is none), not_offered, not_stated, or could_not_load (we couldn't load the page, so nothing is claimed)."
+          },
+          {
+            "name": "valet_usd",
+            "type": "number",
+            "description": "Nightly amount in US dollars before tax, when one figure applies. Blank when not stated or not a single figure."
+          },
+          {
+            "name": "valet_as_printed",
+            "type": "string",
+            "description": "The charge in the hotel's own words, as read on the source page."
+          },
+          {
+            "name": "valet_source",
+            "type": "string",
+            "description": "The hotel's page it was read on."
+          },
+          {
+            "name": "valet_checked",
+            "type": "date",
+            "description": "Date (YYYY-MM-DD, Hawaiʻi time) a person read it on that page."
+          },
+          {
+            "name": "announced_change",
+            "type": "string",
+            "description": "A change the hotel has announced but that isn't in effect yet, in the hotel's wording (semicolon-separated if several)."
+          },
+          {
+            "name": "notes",
+            "type": "string",
+            "description": "Our notes on the entry."
+          }
+        ],
+        "missingValues": [
+          ""
+        ]
+      }
+    },
+    {
+      "name": "hawaii-travel-costs",
+      "title": "Hawaiʻi travel costs: hotel rates, visitor spending, Honolulu-area prices and fees",
+      "description": "Every series on the site's travel-cost tracker, one row per figure: hotel and vacation-rental average daily rates by island, visitor spending per person per day, Honolulu-area consumer prices, the combined lodging tax, the median resort fee, checked park fees and the state's rental-car charges, each with the period it covers, the year-earlier figure where one is printed, the source and the day it was read.",
+      "path": "hawaii-travel-costs.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "dialect": {
+        "delimiter": ",",
+        "lineTerminator": "\r\n",
+        "quoteChar": "\"",
+        "doubleQuote": true,
+        "header": true
+      },
+      "homepage": "https://honesthawaii.com/hawaii-travel-costs",
+      "sources": [
+        {
+          "title": "Hawaiʻi DBEDT, “January 2026 Hawaiʻi Hotel Performance Report” (data compiled by STR, Inc.), Figure 1, average daily rate",
+          "path": "https://files.hawaii.gov/dbedt/economic/tourism/hotel-performance/Hotel-performance-2026-01.pdf"
+        },
+        {
+          "title": "Hawaiʻi DBEDT, “February 2026 Hawaiʻi Hotel Performance Report” (data compiled by STR, Inc.), Figure 1, average daily rate",
+          "path": "https://files.hawaii.gov/dbedt/economic/tourism/hotel-performance/Hotel-performance-2026-02.pdf"
+        },
+        {
+          "title": "Hawaiʻi DBEDT, “March 2026 Hawaiʻi Hotel Performance Report” (data compiled by STR, Inc.), Figure 1, average daily rate",
+          "path": "https://files.hawaii.gov/dbedt/economic/tourism/hotel-performance/Hotel-performance-2026-03.pdf"
+        },
+        {
+          "title": "Hawaiʻi DBEDT, “April 2026 Hawaiʻi Hotel Performance Report” (data compiled by STR, Inc.), Figure 1, average daily rate",
+          "path": "https://files.hawaii.gov/dbedt/economic/tourism/hotel-performance/Hotel-performance-2026-04.pdf"
+        },
+        {
+          "title": "Hawaiʻi DBEDT, “May 2026 Hawaiʻi Hotel Performance Report” (data compiled by STR, Inc.), Figure 1, average daily rate",
+          "path": "https://files.hawaii.gov/dbedt/economic/tourism/hotel-performance/Hotel-performance-2026-05.pdf"
+        },
+        {
+          "title": "Hawaiʻi DBEDT, “June 2026 Hawaiʻi Hotel Performance Report” (data compiled by STR, Inc.), Figure 1, average daily rate",
+          "path": "https://files.hawaii.gov/dbedt/economic/tourism/hotel-performance/Hotel-performance-2026-06.pdf"
+        },
+        {
+          "title": "Hawaiʻi DBEDT, “July 2026 Hawaiʻi Hotel Performance Report” (data compiled by STR, Inc.), Figure 1, average daily rate",
+          "path": "https://files.hawaii.gov/dbedt/economic/tourism/hotel-performance/Hotel-performance-2026-07.pdf"
+        },
+        {
+          "title": "Hawaiʻi DBEDT, “August 2026 Hawaiʻi Hotel Performance Report” (data compiled by STR, Inc.), Figure 1, average daily rate",
+          "path": "https://files.hawaii.gov/dbedt/economic/tourism/hotel-performance/Hotel-performance-2026-08.pdf"
+        },
+        {
+          "title": "Hawaiʻi DBEDT, “September 2026 Hawaiʻi Hotel Performance Report” (data compiled by STR, Inc.), Figure 1, average daily rate",
+          "path": "https://files.hawaii.gov/dbedt/economic/tourism/hotel-performance/Hotel-performance-2026-09.pdf"
+        },
+        {
+          "title": "Hawaiʻi DBEDT, “October 2026 Hawaiʻi Hotel Performance Report” (data compiled by STR, Inc.), Figure 1, average daily rate",
+          "path": "https://files.hawaii.gov/dbedt/economic/tourism/hotel-performance/Hotel-performance-2026-10.pdf"
+        },
+        {
+          "title": "Hawaiʻi DBEDT, “October 2026 Hawaiʻi Vacation Rental Performance Report” (data from Lighthouse Intelligence), Figure 1, unit average daily rate",
+          "path": "https://files.hawaii.gov/dbedt/economic/tourism/vacation-rental/hawaii-vacation-rental-performance-2026-10.pdf"
+        },
+        {
+          "title": "Hawaiʻi DBEDT monthly visitor statistics news release for January 2026 (dated 2026-02-26; preliminary), per person per day spending",
+          "path": "https://files.hawaii.gov/dbedt/economic/tourism/monthly-highlights/press-release-2026-01.pdf"
+        },
+        {
+          "title": "Hawaiʻi DBEDT monthly visitor statistics news release for February 2026 (dated 2026-03-30; preliminary), per person per day spending",
+          "path": "https://files.hawaii.gov/dbedt/economic/tourism/monthly-highlights/press-release-2026-02.pdf"
+        },
+        {
+          "title": "Hawaiʻi DBEDT monthly visitor statistics news release for March 2026 (dated 2026-04-30; preliminary), per person per day spending",
+          "path": "https://files.hawaii.gov/dbedt/economic/tourism/monthly-highlights/press-release-2026-03.pdf"
+        },
+        {
+          "title": "Hawaiʻi DBEDT monthly visitor statistics news release for April 2026 (dated 2026-05-28; preliminary), per person per day spending",
+          "path": "https://files.hawaii.gov/dbedt/economic/tourism/monthly-highlights/press-release-2026-04.pdf"
+        },
+        {
+          "title": "Hawaiʻi DBEDT monthly visitor statistics news release for May 2026 (dated 2026-06-30; preliminary), per person per day spending",
+          "path": "https://files.hawaii.gov/dbedt/economic/tourism/monthly-highlights/press-release-2026-05.pdf"
+        },
+        {
+          "title": "Hawaiʻi DBEDT monthly visitor statistics news release for June 2026 (dated 2026-07-31; preliminary), per person per day spending",
+          "path": "https://files.hawaii.gov/dbedt/economic/tourism/monthly-highlights/press-release-2026-06.pdf"
+        },
+        {
+          "title": "Hawaiʻi DBEDT monthly visitor statistics news release for July 2026 (dated 2026-08-27; preliminary), per person per day spending",
+          "path": "https://files.hawaii.gov/dbedt/economic/tourism/monthly-highlights/press-release-2026-07.pdf"
+        },
+        {
+          "title": "Hawaiʻi DBEDT monthly visitor statistics news release for August 2026 (dated 2026-09-30; preliminary), per person per day spending",
+          "path": "https://files.hawaii.gov/dbedt/economic/tourism/monthly-highlights/press-release-2026-08.pdf"
+        },
+        {
+          "title": "Hawaiʻi DBEDT monthly visitor statistics news release for September 2026 (dated 2026-10-29; preliminary), per person per day spending",
+          "path": "https://files.hawaii.gov/dbedt/economic/tourism/monthly-highlights/press-release-2026-09.pdf"
+        },
+        {
+          "title": "Hawaiʻi DBEDT monthly visitor statistics news release for October 2026 (dated 2026-11-30; preliminary), per person per day spending",
+          "path": "https://files.hawaii.gov/dbedt/economic/tourism/monthly-highlights/press-release-2026-10.pdf"
+        },
+        {
+          "title": "Cited for \"U.S. Bureau of Labor Statistics Public Data API, series CUURS49FSA0 (CPI-U, all items in Urban Hawaii, 1982-84=100, not seasonally adjusted); 12-month change: U.S. Bureau of Labor Statistics, “Consumer Price Index, Honolulu area – November 2026” (released December 10, 2026), Table A and text\", link 1 of 2",
+          "path": "https://api.bls.gov/publicAPI/v1/timeseries/data/CUURS49FSA0"
+        },
+        {
+          "title": "Cited for \"U.S. Bureau of Labor Statistics Public Data API, series CUURS49FSA0 (CPI-U, all items in Urban Hawaii, 1982-84=100, not seasonally adjusted); 12-month change: U.S. Bureau of Labor Statistics, “Consumer Price Index, Honolulu area – November 2026” (released December 10, 2026), Table A and text\", link 2 of 2",
+          "path": "https://www.bls.gov/regions/west/news-release/consumerpriceindex_honolulu.htm"
+        },
+        {
+          "title": "U.S. Bureau of Labor Statistics Public Data API, series CUUR0000SA0 (CPI-U, all items, U.S. city average, 1982-84=100, not seasonally adjusted)",
+          "path": "https://api.bls.gov/publicAPI/v1/timeseries/data/CUUR0000SA0"
+        },
+        {
+          "title": "Cited for \"computed: state TAT 10.25% + county TAT 3% + GET 4.712%\", link 1 of 9",
+          "path": "https://files.hawaii.gov/tax/news/announce/ann25-03.pdf"
+        },
+        {
+          "title": "Cited for \"computed: state TAT 10.25% + county TAT 3% + GET 4.712%\", link 2 of 9",
+          "path": "https://files.hawaii.gov/tax/news/announce/ann26-01.pdf"
+        },
+        {
+          "title": "Cited for \"computed: state TAT 10.25% + county TAT 3% + GET 4.712%\", link 3 of 9",
+          "path": "https://data.capitol.hawaii.gov/sessions/sessionlaws/Years/SLH2025/SLH2025_Act96.pdf"
+        },
+        {
+          "title": "Cited for \"computed: state TAT 10.25% + county TAT 3% + GET 4.712%\", link 4 of 9",
+          "path": "https://data.capitol.hawaii.gov/hrscurrent/Vol04_Ch0201-0257/HRS0237D/HRS_0237D-0001.htm"
+        },
+        {
+          "title": "Cited for \"computed: state TAT 10.25% + county TAT 3% + GET 4.712%\", link 5 of 9",
+          "path": "https://www.honolulu.gov/bfs/wp-content/uploads/sites/62/2025/05/OTAT_Announcement_No._2024-1.pdf"
+        },
+        {
+          "title": "Cited for \"computed: state TAT 10.25% + county TAT 3% + GET 4.712%\", link 6 of 9",
+          "path": "https://tax.hawaii.gov/geninfo/get/"
+        },
+        {
+          "title": "Cited for \"computed: state TAT 10.25% + county TAT 3% + GET 4.712%\", link 7 of 9",
+          "path": "https://www.mauicounty.gov/Faq.aspx?TID=144"
+        },
+        {
+          "title": "Cited for \"computed: state TAT 10.25% + county TAT 3% + GET 4.712%\", link 8 of 9",
+          "path": "https://www.hawaiicounty.gov/departments/finance/transient-accommodations-tax-tat"
+        },
+        {
+          "title": "Cited for \"computed: state TAT 10.25% + county TAT 3% + GET 4.712%\", link 9 of 9",
+          "path": "https://www.kauai.gov/Government/Departments-Agencies/Finance/Transient-Accommodations-Tax"
+        },
+        {
+          "title": "Honest Hawaiʻi Resort Fee Index (each fee read on the hotel's own site)",
+          "path": "https://honesthawaii.com/where-to-stay/resort-fee-index"
+        },
+        {
+          "title": "Hawaiʻi State Parks (DLNR)",
+          "path": "https://dlnr.hawaii.gov/dsp/parks/oahu/diamond-head-state-monument/"
+        },
+        {
+          "title": "City & County of Honolulu Parks and Recreation",
+          "path": "https://www.honolulu.gov/dpr/hanauma-bay-nature-preserve/"
+        },
+        {
+          "title": "National Park Service",
+          "path": "https://www.nps.gov/hale/planyourvisit/fees.htm"
+        },
+        {
+          "title": "Hawaiʻi State Parks (DLNR)",
+          "path": "https://dlnr.hawaii.gov/dsp/parks/maui/iao-valley-state-monument/"
+        },
+        {
+          "title": "Hawaiʻi State Parks (DLNR)",
+          "path": "https://dlnr.hawaii.gov/dsp/parks/maui/waianapanapa-state-park/"
+        },
+        {
+          "title": "Hawaiʻi State Parks: Kekaha Kai (Kona Coast) State Park",
+          "path": "https://dlnr.hawaii.gov/dsp/parks/hawaii/kekaha-kai-kona-coast-state-park/"
+        },
+        {
+          "title": "Hawaiʻi State Parks: Wailuku River State Park",
+          "path": "https://dlnr.hawaii.gov/dsp/parks/hawaii/wailuku-river-state-park/"
+        },
+        {
+          "title": "Hawaiʻi State Parks: Wailua River State Park",
+          "path": "https://dlnr.hawaii.gov/dsp/parks/kauai/wailua-river-state-park/"
+        },
+        {
+          "title": "Hawaiʻi State Parks (DLNR)",
+          "path": "https://dlnr.hawaii.gov/dsp/parks/kauai/haena-state-park/"
+        },
+        {
+          "title": "Hawaiʻi Department of Taxation, Form RV-2 Instructions (Rev. 2025): “Effective January 1, 2026, the rental motor vehicle surcharge tax is levied at the rate of $7.50 per day, or a portion of a day”",
+          "path": "https://files.hawaii.gov/tax/forms/2025/rv2ins.pdf"
+        },
+        {
+          "title": "HRS §251-2(a), Department of Taxation compilation of HRS chapter 251 (unofficial compilation as of December 31, 2025)",
+          "path": "https://files.hawaii.gov/tax/legal/hrs/hrs_251.pdf"
+        },
+        {
+          "title": "HRS §251-2, Hawaiʻi State Legislature, current text (last amended by Act 77 of 2022)",
+          "path": "https://data.capitol.hawaii.gov/hrscurrent/Vol04_Ch0201-0257/HRS0251/HRS_0251-0002.htm"
+        },
+        {
+          "title": "HRS §261-7(h), Hawaiʻi State Legislature, current text: “a rental motor vehicle customer facility charge of $4.50 per day, or any portion of a day” at state-airport rental concessions",
+          "path": "https://data.capitol.hawaii.gov/hrscurrent/Vol05_Ch0261-0319/HRS0261/HRS_0261-0007.htm"
+        }
+      ],
+      "licenses": [
+        {
+          "name": "CC-BY-4.0",
+          "title": "Creative Commons Attribution 4.0 International",
+          "path": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      ],
+      "checked": "2026-12-10",
+      "rows": 164,
+      "schema": {
+        "fields": [
+          {
+            "name": "series",
+            "type": "string",
+            "description": "What the figure measures (e.g. hotel_average_daily_rate)."
+          },
+          {
+            "name": "period",
+            "type": "string",
+            "description": "The month (YYYY-MM), year or span the figure covers."
+          },
+          {
+            "name": "area",
+            "type": "string",
+            "description": "Island, statewide, or the area the source reports."
+          },
+          {
+            "name": "value",
+            "type": "number",
+            "description": "The figure."
+          },
+          {
+            "name": "unit",
+            "type": "string",
+            "description": "Unit of value (e.g. usd_per_room_night, percent, index_1982_84_100)."
+          },
+          {
+            "name": "year_earlier",
+            "type": "number",
+            "description": "The same figure a year earlier, as printed in the source where it prints one."
+          },
+          {
+            "name": "change_pct",
+            "type": "number",
+            "description": "Change from a year earlier in percent, as printed by the source unless the note says we computed it."
+          },
+          {
+            "name": "source",
+            "type": "string",
+            "description": "The source, by name."
+          },
+          {
+            "name": "source_url",
+            "type": "string",
+            "description": "Link(s) to the source; several are separated by \" | \"."
+          },
+          {
+            "name": "source_read",
+            "type": "date",
+            "description": "Date (YYYY-MM-DD) the source was read."
+          },
+          {
+            "name": "note",
+            "type": "string",
+            "description": "How to read the row."
+          }
+        ],
+        "missingValues": [
+          ""
+        ]
+      }
+    },
+    {
+      "name": "hawaii-trip-cost-2027",
+      "title": "What a Hawaiʻi trip costs in 2027: every figure in the report",
+      "description": "Every figure in the 2027 trip-cost report, one row each: lodging taxes by county, hotel fee medians and ranges for 2026 and 2027, rental-car charges, checked park fees, the worked example and DBEDT visitor spending by market and island, with source, link and read date.",
+      "path": "hawaii-trip-cost-2027.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "dialect": {
+        "delimiter": ",",
+        "lineTerminator": "\r\n",
+        "quoteChar": "\"",
+        "doubleQuote": true,
+        "header": true
+      },
+      "homepage": "https://honesthawaii.com/reports/hawaii-trip-cost-2027",
+      "sources": [
+        {
+          "title": "Hawaiʻi Dept. of Taxation, Announcement No. 2025-03 (June 9, 2025)",
+          "path": "https://files.hawaii.gov/tax/news/announce/ann25-03.pdf"
+        },
+        {
+          "title": "Hawaiʻi Dept. of Taxation, Announcement No. 2026-01 (Jan. 2, 2026)",
+          "path": "https://files.hawaii.gov/tax/news/announce/ann26-01.pdf"
+        },
+        {
+          "title": "Act 96, Session Laws of Hawaiʻi 2025",
+          "path": "https://data.capitol.hawaii.gov/sessions/sessionlaws/Years/SLH2025/SLH2025_Act96.pdf"
+        },
+        {
+          "title": "HRS §237D-1 (definitions: gross rental includes resort fees)",
+          "path": "https://data.capitol.hawaii.gov/hrscurrent/Vol04_Ch0201-0257/HRS0237D/HRS_0237D-0001.htm"
+        },
+        {
+          "title": "City & County of Honolulu, OTAT Announcement No. 2024-1",
+          "path": "https://www.honolulu.gov/bfs/wp-content/uploads/sites/62/2025/05/OTAT_Announcement_No._2024-1.pdf"
+        },
+        {
+          "title": "Hawaiʻi Dept. of Taxation: General Excise Tax",
+          "path": "https://tax.hawaii.gov/geninfo/get/"
+        },
+        {
+          "title": "County of Maui: Transient Accommodations Tax FAQs",
+          "path": "https://www.mauicounty.gov/Faq.aspx?TID=144"
+        },
+        {
+          "title": "County of Hawaiʻi: Transient Accommodations Tax",
+          "path": "https://www.hawaiicounty.gov/departments/finance/transient-accommodations-tax-tat"
+        },
+        {
+          "title": "County of Kauaʻi: Transient Accommodations Tax",
+          "path": "https://www.kauai.gov/Government/Departments-Agencies/Finance/Transient-Accommodations-Tax"
+        },
+        {
+          "title": "Honest Hawaiʻi Resort Fee Index",
+          "path": "https://honesthawaii.com/where-to-stay/resort-fee-index"
+        },
+        {
+          "title": "Hawaiʻi Department of Taxation, Form RV-2 Instructions (Rev. 2025): “Effective January 1, 2026, the rental motor vehicle surcharge tax is levied at the rate of $7.50 per day, or a portion of a day”",
+          "path": "https://files.hawaii.gov/tax/forms/2025/rv2ins.pdf"
+        },
+        {
+          "title": "HRS §251-2(a), Department of Taxation compilation of HRS chapter 251 (unofficial compilation as of December 31, 2025)",
+          "path": "https://files.hawaii.gov/tax/legal/hrs/hrs_251.pdf"
+        },
+        {
+          "title": "HRS §251-2, Hawaiʻi State Legislature, current text (last amended by Act 77 of 2022)",
+          "path": "https://data.capitol.hawaii.gov/hrscurrent/Vol04_Ch0201-0257/HRS0251/HRS_0251-0002.htm"
+        },
+        {
+          "title": "HRS §261-7(h), Hawaiʻi State Legislature, current text: “a rental motor vehicle customer facility charge of $4.50 per day, or any portion of a day” at state-airport rental concessions",
+          "path": "https://data.capitol.hawaii.gov/hrscurrent/Vol05_Ch0261-0319/HRS0261/HRS_0261-0007.htm"
+        },
+        {
+          "title": "National Park Service",
+          "path": "https://www.nps.gov/hale/planyourvisit/fees.htm"
+        },
+        {
+          "title": "National Park Service: sunrise reservations",
+          "path": "https://www.nps.gov/hale/planyourvisit/sunrise.htm"
+        },
+        {
+          "title": "Hawaiʻi State Parks (DLNR)",
+          "path": "https://dlnr.hawaii.gov/dsp/parks/maui/iao-valley-state-monument/"
+        },
+        {
+          "title": "Hawaiʻi State Parks (DLNR)",
+          "path": "https://dlnr.hawaii.gov/dsp/parks/maui/waianapanapa-state-park/"
+        },
+        {
+          "title": "Hawaiʻi DBEDT news release, “Visitor Spending and Arrivals Decreased in October 2026” (November 30, 2026; preliminary statistics), tables “October 2026 Arrivals at a Glance” and “October 2026 Island Highlights”",
+          "path": "https://files.hawaii.gov/dbedt/economic/tourism/monthly-highlights/press-release-2026-10.pdf"
+        }
+      ],
+      "licenses": [
+        {
+          "name": "CC-BY-4.0",
+          "title": "Creative Commons Attribution 4.0 International",
+          "path": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      ],
+      "checked": "2026-12-10",
+      "rows": 155,
+      "schema": {
+        "fields": [
+          {
+            "name": "section",
+            "type": "string",
+            "description": "Part of the report: lodging_tax, hotel_fees, rental_car, worked_example, or visitor_spending_* (DBEDT figures by month, year to date, market and island)."
+          },
+          {
+            "name": "item",
+            "type": "string",
+            "description": "What the figure is."
+          },
+          {
+            "name": "value",
+            "type": "number",
+            "description": "The figure."
+          },
+          {
+            "name": "unit",
+            "type": "string",
+            "description": "Unit of value."
+          },
+          {
+            "name": "applies_to",
+            "type": "string",
+            "description": "Where or when it applies."
+          },
+          {
+            "name": "source",
+            "type": "string",
+            "description": "The source, by name, or \"computed\" with how."
+          },
+          {
+            "name": "source_url",
+            "type": "string",
+            "description": "Link(s) to the source; several are separated by \" | \"."
+          },
+          {
+            "name": "source_read",
+            "type": "date",
+            "description": "Date (YYYY-MM-DD) the source was read."
+          },
+          {
+            "name": "note",
+            "type": "string",
+            "description": "How to read the row."
+          }
+        ],
+        "missingValues": [
+          ""
+        ]
+      }
+    }
+  ]
+}
